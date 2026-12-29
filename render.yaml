@@ -1,0 +1,32 @@
+# Legacy deployment candidate; do not deploy or activate paid hosting without approval.
+services:
+  - type: web
+    name: django-corporate
+    plan: starter
+    env: python
+    region: frankfurt
+    buildCommand: "bash build.sh"
+    startCommand: "sh entrypoint.sh"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: core.settings.prod
+      - key: SECRET_KEY
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: TRUST_PROXY_SSL_HEADER
+        value: "false"
+      - key: POSTGRES_DB
+        sync: false
+      - key: POSTGRES_DB_PORT
+        sync: false
+      - key: POSTGRES_USER
+        sync: false
+      - key: POSTGRES_PASSWORD
+        sync: false
+      - key: POSTGRES_HOST
+        sync: false
+      - key: POSTGRES_SSLROOTCERT
+        sync: false
+      - key: WEB_CONCURRENCY
+        value: "4"
