@@ -1,0 +1,17 @@
+# Local development only. Production needs an independently managed PostgreSQL
+# database and TLS configuration, not this loopback demo.
+services:
+  appseed-app:
+    build: .
+    ports:
+      - "127.0.0.1:5085:5005"
+    environment:
+      DJANGO_SETTINGS_MODULE: core.settings.dev
+      SECRET_KEY: "${SECRET_KEY:?Create a local .env from env.sample and set SECRET_KEY}"
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      DB_SQLITE_PATH: /data/db.sqlite3
+      MIGRATE_ON_STARTUP: "true"
+    volumes:
+      - taskmanager-data:/data
+volumes:
+  taskmanager-data:
